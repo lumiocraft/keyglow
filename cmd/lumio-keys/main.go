@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/botyoiu852/lumio-keys/internal/keys"
+	"github.com/lumiocraft/lumio-keys/internal/keys"
 )
 
 var version = "dev"

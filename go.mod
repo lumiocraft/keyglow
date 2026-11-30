@@ -1,4 +1,4 @@
-module github.com/botyoiu852/lumio-keys
+module github.com/lumiocraft/lumio-keys
 
 go 1.22
 

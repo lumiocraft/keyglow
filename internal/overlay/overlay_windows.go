@@ -18,7 +18,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/botyoiu852/lumio-keys/internal/keys"
+	"github.com/lumiocraft/lumio-keys/internal/keys"
 )
 
 var (
@@ -129,7 +129,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioKeys"
-	repoURL    = "https://github.com/botyoiu852/lumio-keys"
+	repoURL    = "https://github.com/lumiocraft/lumio-keys"
 )
 
 var hwndTopmost = ^uintptr(0)

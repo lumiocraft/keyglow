@@ -75,7 +75,7 @@ Keystroke overlays are one of the most asked-for things around desktop toys. Peo
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/botyoiu852/lumio-keys.git
+git clone https://github.com/lumiocraft/lumio-keys.git
 cd lumio-keys
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-keys.exe ./cmd/lumio-keys
