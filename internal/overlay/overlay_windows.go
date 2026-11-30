@@ -382,6 +382,9 @@ func SelfTest() error {
 	if a.model.Total != 20 {
 		return fmt.Errorf("expected 20 presses, saw %d", a.model.Total)
 	}
+	if err := writeSnapshot(a); err != nil {
+		return err
+	}
 	return nil
 }
 
