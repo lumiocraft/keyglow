@@ -29,6 +29,13 @@
 
 ---
 
+
+## Real screenshot
+
+The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
+
+<p align="center"><img src="assets/real-window.png" alt="Real screenshot of lumio-keys from the Windows CI runner"></p>
+
 ## What it does
 
 - **Shows what you press.** The last seven keys and mouse buttons appear as keycaps. A key you hold lights up and lifts, the way a real one sinks.
