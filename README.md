@@ -5,6 +5,13 @@
 <h1 align="center">Lumio Keys</h1>
 
 <p align="center">
+[![CI](https://github.com/lumiocraft/lumio-keys/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-keys/actions/workflows/ci.yml)
+  [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-keys)](https://github.com/lumiocraft/lumio-keys/releases/latest)
+  [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-keys)](LICENSE)
+  ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
+</p>
+
+<p align="center">
   Show your keystrokes as glowing keycaps, with a combo counter and live WPM.<br>
   For screen recordings, tutorials, coding streams and short vertical clips.<br>
   One small exe. No installer, no account, no network, no key log.
@@ -34,11 +41,13 @@
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-keys-1.0.0-windows-x64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-keys-1.0.0-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `lumio-keys.exe`.
 3. The strip appears at the bottom center of your screen. Press some keys.
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
+
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-keys-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
