@@ -274,14 +274,7 @@ func (a *app) saveConfig() {
 
 func u16(s string) *uint16 { p, _ := windows.UTF16PtrFromString(s); return p }
 
-func (a *app) palIdx() int {
-	for i, p := range keys.Palettes {
-		if p.Key == a.cfg.Palette {
-			return i
-		}
-	}
-	return 0
-}
+func (a *app) palIdx() int { return keys.PaletteIndex(a.cfg.Palette) }
 
 func (a *app) bgMode() keys.Background {
 	switch a.cfg.Bg {

@@ -1,4 +1,4 @@
-// Command lumio-keys shows the keys and mouse buttons you press as glowing
+// Command lumio-keys shows the keys and mouse buttons you press as lit
 // keycaps on a small overlay, with a combo counter and live WPM. Made for
 // screen recordings, tutorials and streams.
 package main
@@ -22,7 +22,7 @@ type options struct {
 func main() {
 	var (
 		showVersion = flag.Bool("version", false, "print the version and exit")
-		palette     = flag.String("palette", "", "neon, toxic, crimson, ice, gold, mono or sakura")
+		palette     = flag.String("palette", "", "ember, toxic, crimson, clay, gold, mono or sakura")
 		bg          = flag.String("bg", "", "background: transparent, dark, green or light")
 		clip        = flag.Bool("clip", false, "clip mode: no tray icon, solid background for screen recordings")
 		mask        = flag.Bool("mask", false, "hide letters and digits (shows * instead)")

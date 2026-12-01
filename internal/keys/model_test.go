@@ -1,6 +1,10 @@
 package keys
 
-import "testing"
+import (
+	"image/color"
+	"math"
+	"testing"
+)
 
 func TestComboAndWPM(t *testing.T) {
 	m := NewModel()
@@ -73,6 +77,68 @@ func TestDrawAllPalettes(t *testing.T) {
 		for _, bg := range []Background{BgNone, BgDark, BgGreen, BgLight} {
 			c := NewCanvas(240, 80, 1)
 			Draw(c, Style{Palette: p, Bg: bg, Stats: true, Round: p%2 == 0}, m)
+		}
+	}
+}
+
+func hueOf(v uint32) (float64, float64) {
+	r, g, b := float64(v>>16&255)/255, float64(v>>8&255)/255, float64(v&255)/255
+	mx, mn := math.Max(r, math.Max(g, b)), math.Min(r, math.Min(g, b))
+	d := mx - mn
+	if d == 0 {
+		return 0, 0
+	}
+	var h float64
+	switch mx {
+	case r:
+		h = math.Mod((g-b)/d, 6)
+	case g:
+		h = (b-r)/d + 2
+	default:
+		h = (r-g)/d + 4
+	}
+	h *= 60
+	if h < 0 {
+		h += 360
+	}
+	return h, d / mx
+}
+
+func hex(c Color) uint32 {
+	return uint32(c.R*255+0.5)<<16 | uint32(c.G*255+0.5)<<8 | uint32(c.B*255+0.5)
+}
+
+func TestNoColdHuesInAnyTheme(t *testing.T) {
+	for _, p := range Palettes {
+		for _, c := range []Color{p.A, p.B, p.Hi, p.Core} {
+			h, sat := hueOf(hex(c))
+			if sat > 0.1 && h >= 160 && h <= 305 {
+				t.Errorf("theme %s uses %06X (hue %.0f), inside the banned cold range", p.Key, hex(c), h)
+			}
+		}
+	}
+}
+
+func TestLegacyThemeKeys(t *testing.T) {
+	if Palettes[PaletteIndex("neon")].Key != "ember" || Palettes[PaletteIndex("ice")].Key != "clay" {
+		t.Fatal("old theme keys must map to their replacements")
+	}
+	if PaletteIndex("nope") != 0 || Palettes[PaletteIndex("gold")].Key != "gold" {
+		t.Fatal("unknown key falls back to the first theme, known keys are found")
+	}
+}
+
+func TestQuantizedFramesHaveNoColdColours(t *testing.T) {
+	for i := range Palettes {
+		m := NewModel()
+		runDemo(m, 12, 1.5, demoScript(), func(int) {})
+		p := quantize(FrameImage(m, Style{Palette: i, Bg: BgDark, Stats: true}, 360, 120, 2))
+		for _, c := range p.Palette {
+			n := color.NRGBAModel.Convert(c).(color.NRGBA)
+			h, sat := hueOf(uint32(n.R)<<16 | uint32(n.G)<<8 | uint32(n.B))
+			if sat > 0.15 && h >= 195 && h <= 305 {
+				t.Fatalf("theme %s: cold colour %v (hue %.0f) in the GIF palette", Palettes[i].Key, n, h)
+			}
 		}
 	}
 }

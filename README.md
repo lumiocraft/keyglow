@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio Keys: glowing keycaps for each key pressed, a combo counter and live WPM" width="540">
+  <img src="assets/demo.gif" alt="Lumio Keys: lit keycaps for each key pressed, a combo counter and live WPM" width="540">
 </p>
 
 <h1 align="center">Lumio Keys</h1>
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  Show your keystrokes as glowing keycaps, with a combo counter and live WPM.<br>
+  Show your keystrokes as lit keycaps, with a combo counter and live WPM.<br>
   For screen recordings, tutorials, coding streams and short vertical clips.<br>
   One small exe. No installer, no account, no network, no key log.
 </p>
@@ -30,31 +30,25 @@
 ---
 
 
-## Real screenshot
-
-The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
-
-<p align="center"><img src="assets/real-window.png" alt="Real screenshot of lumio-keys from the Windows CI runner"></p>
-
 ## What it does
 
 - **Shows what you press.** The last seven keys and mouse buttons appear as keycaps. A key you hold lights up and lifts, the way a real one sinks.
 - **Combo counter.** Keep typing and the streak climbs. The bar fills, and flashes every 25 keys. Stop for a moment and it resets.
 - **Live WPM.** Words per minute over the last ten seconds.
-- **Looks good in a clip.** Seven color themes, round or square keys, a green-screen background, and sizes from 360 to 960 pixels wide.
+- **Looks good in a clip.** Seven warm color themes (Ember, Toxic, Crimson, Clay, Gold, Mono, Sakura), round or square keys, a green-screen background, and sizes from 360 to 960 pixels wide.
 - **Light.** Drawn in software, one small window, nothing running in the background but a 60 Hz key check.
 
-<p align="center"><img src="assets/colors.png" alt="All seven color themes" width="640"></p>
+<p align="center"><img src="assets/colors.png" alt="All seven color themes: Ember, Toxic, Crimson, Clay, Gold, Mono and Sakura" width="640"></p>
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-keys-1.0.0-windows-amd64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-keys-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `lumio-keys.exe`.
 3. The strip appears at the bottom center of your screen. Press some keys.
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-keys-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-keys-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 

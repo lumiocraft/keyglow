@@ -124,7 +124,7 @@ func (m *Model) Fill() float64 { return m.fill }
 // Pulse is 1 right after a key press and decays quickly.
 func (m *Model) Pulse() float64 { return m.pulse }
 
-// Flash is a glow level for the whole strip.
+// Flash is a 0 to 1 level that jumps on a key press and fades out. The renderer does not use it; it is kept for tests and callers.
 func (m *Model) Flash() float64 { return m.flash }
 
 // Milestone is above zero for a moment after every 25th key of a combo.

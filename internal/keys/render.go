@@ -11,13 +11,30 @@ type Palette struct {
 
 // Palettes lists every color theme, in menu order.
 var Palettes = []Palette{
-	{"neon", "Neon", RGB(0xA855F7), RGB(0x22D3EE), RGB(0xF5E9FF), RGB(0x0B0716)},
+	{"ember", "Ember", RGB(0xFF7A1A), RGB(0xFFD23D), RGB(0xFFF1E0), RGB(0x1A0F08)},
 	{"toxic", "Toxic", RGB(0x39FF14), RGB(0xB6FF3B), RGB(0xF0FFE0), RGB(0x06100A)},
 	{"crimson", "Crimson", RGB(0xFF1744), RGB(0xFF8A3D), RGB(0xFFE9E3), RGB(0x14060A)},
-	{"ice", "Ice", RGB(0x38BDF8), RGB(0xE0F2FE), RGB(0xFFFFFF), RGB(0x050D18)},
+	{"clay", "Clay", RGB(0xD9622B), RGB(0xE8C9A0), RGB(0xFFF4E8), RGB(0x180C06)},
 	{"gold", "Gold", RGB(0xFFB400), RGB(0xFFF1A8), RGB(0xFFFBEA), RGB(0x120D04)},
-	{"mono", "Mono", RGB(0xE5E7EB), RGB(0x6B7280), RGB(0xFFFFFF), RGB(0x050505)},
+	{"mono", "Mono", RGB(0xE8E2D8), RGB(0x7A7268), RGB(0xFFFFFF), RGB(0x0A0A09)},
 	{"sakura", "Sakura", RGB(0xFF7EB6), RGB(0xFFD1E6), RGB(0xFFFFFF), RGB(0x2A1220)},
+}
+
+// legacyPalettes maps theme keys from earlier versions to their replacements,
+// so a saved setting keeps working.
+var legacyPalettes = map[string]string{"neon": "ember", "ice": "clay"}
+
+// PaletteIndex finds a theme by key, following legacy names. Unknown keys give 0.
+func PaletteIndex(key string) int {
+	if n, ok := legacyPalettes[key]; ok {
+		key = n
+	}
+	for i, p := range Palettes {
+		if p.Key == key {
+			return i
+		}
+	}
+	return 0
 }
 
 // Background is what sits behind the strip.
@@ -51,11 +68,11 @@ func Draw(c *Canvas, st Style, m *Model) {
 	w, h := float64(c.W), float64(c.H)
 	switch st.Bg {
 	case BgDark:
-		c.Fill(0, 0, w, h, RGB(0x07060B), func(x, y float64) bool { return true })
+		c.Fill(0, 0, w, h, RGB(0x1C1B19), func(x, y float64) bool { return true })
 	case BgGreen:
 		c.Fill(0, 0, w, h, RGB(0x00B140), func(x, y float64) bool { return true })
 	case BgLight:
-		c.Fill(0, 0, w, h, RGB(0xF4F4F6), func(x, y float64) bool { return true })
+		c.Fill(0, 0, w, h, RGB(0xF4EDE1), func(x, y float64) bool { return true })
 	}
 	k := h * 0.03
 	kStat := h * 0.03
@@ -103,13 +120,6 @@ func Draw(c *Canvas, st Style, m *Model) {
 		if st.Round {
 			rad = capH / 2
 		}
-		if cp.Down {
-			for i := 5; i >= 1; i-- {
-				f := float64(i) / 5
-				c.RoundRect(x-k*f*1.6, y0+lift-k*f*1.6, x+cw+k*f*1.6, y0+capH+lift+k*f*1.6, rad+k*f*1.6, col.WithA(0.08*fade))
-			}
-		}
-		c.RoundRect(x, y0+lift, x+cw, y0+capH+lift+k*0.8, rad, col.WithA(fade*0.55))
 		face := pal.Core
 		if cp.Down {
 			face = Mix(pal.Core, col, 0.45)

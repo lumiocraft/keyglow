@@ -7,6 +7,7 @@ import (
 	"image/gif"
 	"image/png"
 	"os"
+	"sort"
 )
 
 // FrameImage renders the model as an NRGBA image.
@@ -16,17 +17,45 @@ func FrameImage(m *Model, st Style, w, h, ss int) *image.NRGBA {
 	return c.Downsample()
 }
 
+// quantize maps a frame onto the colours it actually uses (the 255 most
+// common, reduced to 5 bits a channel). The stock 6x7x6 web grid used before
+// put blue and purple dither dots into warm frames.
 func quantize(img *image.NRGBA) *image.Paletted {
-	pal := make(color.Palette, 0, 256)
-	for r := 0; r < 6; r++ {
-		for g := 0; g < 7; g++ {
-			for b := 0; b < 6; b++ {
-				pal = append(pal, color.RGBA{uint8(r * 51), uint8(g * 42), uint8(b * 51), 255})
-			}
+	type acc struct{ r, g, b, n int }
+	hist := map[uint32]*acc{}
+	for i := 0; i+3 < len(img.Pix); i += 4 {
+		r, g, b := int(img.Pix[i]), int(img.Pix[i+1]), int(img.Pix[i+2])
+		k := uint32(r>>3)<<10 | uint32(g>>3)<<5 | uint32(b>>3)
+		a := hist[k]
+		if a == nil {
+			a = &acc{}
+			hist[k] = a
 		}
+		a.r += r
+		a.g += g
+		a.b += b
+		a.n++
+	}
+	keys := make([]uint32, 0, len(hist))
+	for k := range hist {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		if hist[keys[i]].n != hist[keys[j]].n {
+			return hist[keys[i]].n > hist[keys[j]].n
+		}
+		return keys[i] < keys[j]
+	})
+	if len(keys) > 255 {
+		keys = keys[:255]
+	}
+	pal := make(color.Palette, 0, 256)
+	for _, k := range keys {
+		a := hist[k]
+		pal = append(pal, color.NRGBA{uint8(a.r / a.n), uint8(a.g / a.n), uint8(a.b / a.n), 255})
 	}
 	p := image.NewPaletted(img.Bounds(), pal)
-	draw.FloydSteinberg.Draw(p, p.Bounds(), img, image.Point{})
+	draw.Draw(p, p.Bounds(), img, image.Point{}, draw.Src)
 	return p
 }
 
@@ -92,7 +121,7 @@ func WriteDemoGIF(path string) error {
 	for i := range delays {
 		delays[i] = 100 / fps
 	}
-	return gif.EncodeAll(fh, &gif.GIF{Image: frames, Delay: delays})
+	return gif.EncodeAll(fh, &gif.GIF{Image: frames, Delay: delays, LoopCount: 0})
 }
 
 // WriteSheet renders every palette, one per row.
