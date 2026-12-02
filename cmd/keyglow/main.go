@@ -1,4 +1,4 @@
-// Command lumio-keys shows the keys and mouse buttons you press as lit
+// Command keyglow shows the keys and mouse buttons you press as lit
 // keycaps on a small overlay, with a combo counter and live WPM. Made for
 // screen recordings, tutorials and streams.
 package main
@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/lumiocraft/lumio-keys/internal/keys"
+	"github.com/lumiocraft/keyglow/internal/keys"
 )
 
 var version = "dev"
@@ -31,7 +31,7 @@ func main() {
 	)
 	flag.Parse()
 	if *showVersion {
-		fmt.Println("lumio-keys", version)
+		fmt.Println("keyglow", version)
 		return
 	}
 	if *makeAssets {
@@ -69,7 +69,7 @@ func main() {
 		return
 	}
 	if err := runOverlay(version, options{Palette: *palette, Bg: *bg, Clip: *clip, Mask: *mask}); err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-keys:", err)
+		fmt.Fprintln(os.Stderr, "keyglow:", err)
 		os.Exit(1)
 	}
 }

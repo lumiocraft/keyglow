@@ -2,7 +2,7 @@
 
 package main
 
-import "github.com/lumiocraft/lumio-keys/internal/overlay"
+import "github.com/lumiocraft/keyglow/internal/overlay"
 
 func runOverlay(version string, opts options) error {
 	return overlay.Run(version, overlay.Options(opts))

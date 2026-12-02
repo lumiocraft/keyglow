@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio Keys: lit keycaps for each key pressed, a combo counter and live WPM" width="540">
+  <img src="assets/demo.gif" alt="Keyglow: lit keycaps for each key pressed, a combo counter and live WPM" width="540">
 </p>
 
-<h1 align="center">Lumio Keys</h1>
+<h1 align="center">Keyglow</h1>
 
 <p align="center">
-  <a href="https://github.com/lumiocraft/lumio-keys/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-keys/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/lumiocraft/lumio-keys/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-keys?color=555555" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-keys?color=555555" alt="License: MIT"></a>
+  <a href="https://github.com/lumiocraft/keyglow/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/keyglow/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/lumiocraft/keyglow/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/keyglow?color=555555" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/keyglow?color=555555" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555" alt="Platform">
 </p>
 
@@ -42,13 +42,13 @@
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-keys-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
-2. Unzip it anywhere and double-click `lumio-keys.exe`.
+1. Open the [latest release](../../releases/latest) and download `keyglow-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
+2. Unzip it anywhere and double-click `keyglow.exe`.
 3. The strip appears at the bottom center of your screen. Press some keys.
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-keys-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash keyglow-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
@@ -57,7 +57,7 @@ Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash 
 | Drag anywhere on it | moves it |
 | Right-click | Colors, Background, Size, Clip mode, Combo and WPM, Hide letters, Round keys, Pause, Start with Windows, Quit |
 
-Command line: `lumio-keys.exe --palette crimson --clip --bg green` or `--mask` to start with letters hidden.
+Command line: `keyglow.exe --palette crimson --clip --bg green` or `--mask` to start with letters hidden.
 
 ## Clip mode
 
@@ -78,7 +78,7 @@ To remove it cleanly:
 
 1. Right-click it (or its tray icon) and untick **Start with Windows**. This deletes the startup entry. Skip this if the option is not ticked.
 2. Right-click and choose **Quit**.
-3. Delete `lumio-keys.exe` and the unzipped folder.
+3. Delete `keyglow.exe` and the unzipped folder.
 4. Optional: delete the `%AppData%\Lumio\Keys` folder. This erases your saved color, size and position. Keep it if you may come back, since the settings are picked up again if you reinstall.
 
 If you delete the exe while Start with Windows is still ticked, the startup entry stays behind and Windows will try to launch a missing file at sign-in. Re-download the exe, tick and untick the option once, then delete it. Or remove the `LumioKeys` value yourself in Task Manager > Startup apps or Registry Editor (the path above).
@@ -94,20 +94,20 @@ This is a tool that watches the keyboard, so it should be clear about what it do
 
 ## Why another key visualizer?
 
-Keystroke overlays are one of the most asked-for things around desktop toys. People keep opening requests for "show my key presses" and "show how much I typed today" on popular desktop pets, and some report that an app using hooks stops the keys showing at all. The stand-alone tools are usually plain gray boxes, tied to an OBS plugin, or need a runtime. Lumio Keys is one exe, looks good by default, has a combo counter so it feels like a game, and has a hide mode built in.
+Keystroke overlays are one of the most asked-for things around desktop toys. People keep opening requests for "show my key presses" and "show how much I typed today" on popular desktop pets, and some report that an app using hooks stops the keys showing at all. The stand-alone tools are usually plain gray boxes, tied to an OBS plugin, or need a runtime. Keyglow is one exe, looks good by default, has a combo counter so it feels like a game, and has a hide mode built in.
 
 ## Build it yourself
 
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-keys.git
-cd lumio-keys
+git clone https://github.com/lumiocraft/keyglow.git
+cd keyglow
 go test ./...
-GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-keys.exe ./cmd/lumio-keys
+GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o keyglow.exe ./cmd/keyglow
 ```
 
-On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/lumio-keys --gif` regenerates the README images on any OS.
+On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/keyglow --gif` regenerates the README images on any OS.
 
 ## How it works
 

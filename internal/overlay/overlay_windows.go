@@ -18,7 +18,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/lumiocraft/lumio-keys/internal/keys"
+	"github.com/lumiocraft/keyglow/internal/keys"
 )
 
 var (
@@ -129,7 +129,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioKeys"
-	repoURL    = "https://github.com/lumiocraft/lumio-keys"
+	repoURL    = "https://github.com/lumiocraft/keyglow"
 )
 
 var hwndTopmost = ^uintptr(0)
@@ -410,7 +410,7 @@ func (a *app) init() error {
 	}
 	hwnd, _, e := pCreateWindowEx.Call(
 		wsExLayered|wsExTopmost|wsExToolWindow,
-		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Lumio Keys"))), wsPopup,
+		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Keyglow"))), wsPopup,
 		uintptr(x), uintptr(y), uintptr(a.w), uintptr(a.h), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return fmt.Errorf("CreateWindowEx: %w", e)
@@ -632,7 +632,7 @@ func (a *app) showMenu() {
 		}
 		return mfString
 	}
-	add(menu, mfString|mfGrayed, 0, "Lumio Keys "+a.version)
+	add(menu, mfString|mfGrayed, 0, "Keyglow "+a.version)
 	add(menu, mfSeparator, 0, "")
 	for i, p := range keys.Palettes {
 		add(pals, chk(i == a.palIdx()), uintptr(idPalBase+i), p.Name)
@@ -717,7 +717,7 @@ func (a *app) command(id int) {
 func (a *app) trayData() notifyIconData {
 	nd := notifyIconData{Hwnd: a.hwnd, ID: 1, Flags: nifMessage | nifIcon | nifTip, CallbackMessage: trayMsg, Icon: a.icon}
 	nd.Size = uint32(unsafe.Sizeof(nd))
-	tip, _ := windows.UTF16FromString("Lumio Keys")
+	tip, _ := windows.UTF16FromString("Keyglow")
 	copy(nd.Tip[:], tip)
 	return nd
 }

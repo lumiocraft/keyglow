@@ -1,4 +1,4 @@
-module github.com/lumiocraft/lumio-keys
+module github.com/lumiocraft/keyglow
 
 go 1.22
 

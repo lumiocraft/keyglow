@@ -21,15 +21,15 @@ jobs:
       - run: go test ./...
       - name: Render the demo images (no window needed)
         if: runner.os == 'Linux'
-        run: go run ./cmd/lumio-keys --gif
+        run: go run ./cmd/keyglow --gif
       - name: Build and self-test the overlay on real Windows
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          go build -o lumio-keys.exe ./cmd/lumio-keys
-          ./lumio-keys.exe --version
+          go build -o keyglow.exe ./cmd/keyglow
+          ./keyglow.exe --version
           $env:LUMIO_SNAPSHOT = "$PWD/real-window.png"
-          $p = Start-Process -FilePath ./lumio-keys.exe -ArgumentList '--selftest' -NoNewWindow -Wait -PassThru
+          $p = Start-Process -FilePath ./keyglow.exe -ArgumentList '--selftest' -NoNewWindow -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "selftest failed with exit code $($p.ExitCode)" }
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Windows'

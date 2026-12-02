@@ -6,11 +6,11 @@ go test ./...
 New-Item -ItemType Directory -Force dist | Out-Null
 foreach ($arch in 'amd64','arm64') {
   $env:GOOS = 'windows'; $env:GOARCH = $arch
-  go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/lumio-keys.exe" ./cmd/lumio-keys
-  $dir = "dist/lumio-keys-$v-windows-$arch"
+  go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/keyglow.exe" ./cmd/keyglow
+  $dir = "dist/keyglow-$v-windows-$arch"
   New-Item -ItemType Directory -Force $dir | Out-Null
-  Move-Item -Force dist/lumio-keys.exe "$dir/lumio-keys.exe"
+  Move-Item -Force dist/keyglow.exe "$dir/keyglow.exe"
   Copy-Item README.md, LICENSE $dir
-  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/lumio-keys-$v-windows-$arch.zip"
+  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/keyglow-$v-windows-$arch.zip"
 }
-Write-Host "Built dist/lumio-keys-$v-windows-amd64.zip and arm64.zip"
+Write-Host "Built dist/keyglow-$v-windows-amd64.zip and arm64.zip"
