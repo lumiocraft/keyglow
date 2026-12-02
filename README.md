@@ -134,3 +134,7 @@ Versions before this rename kept their settings in `%AppData%\Lumio\Keys` and a 
 ## License
 
 MIT, see [LICENSE](LICENSE). All art is original, drawn in code by this project.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
