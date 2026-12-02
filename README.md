@@ -128,10 +128,3 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/key
 ## License
 
 MIT, see [LICENSE](LICENSE). All art is original, drawn in code by this project.
-
-<p align="center">
-  Made by <b>Lumio</b>: small, useful and fun things for your desktop.<br>
-  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
-  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
-  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
-</p>

@@ -653,7 +653,7 @@ func (a *app) showMenu() {
 	add(menu, chk(a.paused), idPause, "Pause (stops reading keys)")
 	add(menu, mfSeparator, 0, "")
 	add(menu, chk(a.autorunOn()), idAutorun, "Start with Windows")
-	add(menu, mfString, idGitHub, "Lumio on GitHub")
+	add(menu, mfString, idGitHub, "Keyglow on GitHub")
 	add(menu, mfSeparator, 0, "")
 	add(menu, mfString, idQuit, "Quit")
 
