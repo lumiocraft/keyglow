@@ -71,23 +71,23 @@ For recordings. Turn it on from the menu or start with `--clip`.
 
 No installer is needed, and none is used. Two things can exist outside the folder you unzipped:
 
-- **A startup entry**, only if you turned on **Start with Windows** in the menu. It is a per-user value named `LumioKeys` under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
-- **Your settings file**, `%AppData%\Lumio\Keys\config.json`.
+- **A startup entry**, only if you turned on **Start with Windows** in the menu. It is a per-user value named `Keyglow` under `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
+- **Your settings file**, `%AppData%\Keyglow\config.json`.
 
 To remove it cleanly:
 
 1. Right-click it (or its tray icon) and untick **Start with Windows**. This deletes the startup entry. Skip this if the option is not ticked.
 2. Right-click and choose **Quit**.
 3. Delete `keyglow.exe` and the unzipped folder.
-4. Optional: delete the `%AppData%\Lumio\Keys` folder. This erases your saved color, size and position. Keep it if you may come back, since the settings are picked up again if you reinstall.
+4. Optional: delete the `%AppData%\Keyglow` folder. This erases your saved color, size and position. Keep it if you may come back, since the settings are picked up again if you reinstall.
 
-If you delete the exe while Start with Windows is still ticked, the startup entry stays behind and Windows will try to launch a missing file at sign-in. Re-download the exe, tick and untick the option once, then delete it. Or remove the `LumioKeys` value yourself in Task Manager > Startup apps or Registry Editor (the path above).
+If you delete the exe while Start with Windows is still ticked, the startup entry stays behind and Windows will try to launch a missing file at sign-in. Re-download the exe, tick and untick the option once, then delete it. Or remove the `Keyglow` value yourself in Task Manager > Startup apps or Registry Editor (the path above).
 
 ## Privacy
 
 This is a tool that watches the keyboard, so it should be clear about what it does.
 
-- **It shows keys, it does not keep them.** The last seven keys live in memory for about three seconds and are then dropped. There is no log, no history file and no clipboard access. The only file it writes is `%AppData%\Lumio\Keys\config.json` with your color, size and position. If you tick Start with Windows it also adds a `LumioKeys` startup entry for your user (a registry value, not a file), which unticking removes.
+- **It shows keys, it does not keep them.** The last seven keys live in memory for about three seconds and are then dropped. There is no log, no history file and no clipboard access. The only file it writes is `%AppData%\Keyglow\config.json` with your color, size and position. If you tick Start with Windows it also adds a `Keyglow` startup entry for your user (a registry value, not a file), which unticking removes.
 - **No network code at all.** The exe makes no connections and sends nothing anywhere.
 - **No hooks, no injection.** It does not install a keyboard hook and does not touch other programs. Each frame it asks Windows whether each of about 80 keys is down (`GetAsyncKeyState`, the call games use) and draws the answer.
 - **Passwords:** it shows what you type, like any key visualizer. For a recording that must not leak anything, turn on **Hide letters and digits** (letters show as `*`) or **Pause**. Do not leave it running on a shared screen while you type secrets.
@@ -124,6 +124,10 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/key
 - Not code-signed, so SmartScreen warns the first time.
 - Nobody has watched it on a real desktop yet: it is tested by unit tests and by a real Windows runner in CI (`--selftest` builds the window and runs 200 frames on fake key presses), not by human eyes on a physical PC. The live key check has only been compiled, never run against a real keyboard. If something feels off, please open an issue with your Windows version.
 - It is always on top. Use **Pause** or quit it for full-screen games.
+
+## Upgrading from an older version
+
+Versions before this rename kept their settings in `%AppData%\Lumio\Keys` and a startup entry named `LumioKeys`. On first start the settings are copied to `%AppData%\Keyglow` and the startup entry is copied to `Keyglow`. Nothing is overwritten and the old settings folder is left in place, so you can delete it once you are happy.
 
 ## License
 

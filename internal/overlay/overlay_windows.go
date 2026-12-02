@@ -19,6 +19,7 @@ import (
 	"golang.org/x/sys/windows/registry"
 
 	"github.com/lumiocraft/keyglow/internal/keys"
+	"github.com/lumiocraft/keyglow/internal/migrate"
 )
 
 var (
@@ -125,11 +126,12 @@ const (
 	idBgBase   = 60
 	idSizeBase = 80
 
-	trayMsg    = wmApp + 1
-	timerID    = 1
-	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runValue   = "LumioKeys"
-	repoURL    = "https://github.com/lumiocraft/keyglow"
+	trayMsg     = wmApp + 1
+	timerID     = 1
+	runKeyPath  = `Software\Microsoft\Windows\CurrentVersion\Run`
+	runValue    = "Keyglow"
+	oldRunValue = "LumioKeys"
+	repoURL     = "https://github.com/lumiocraft/keyglow"
 )
 
 var hwndTopmost = ^uintptr(0)
@@ -201,7 +203,7 @@ type Options struct {
 	Clip, Mask  bool
 }
 
-// Config lives in %AppData%\Lumio\Keys\config.json.
+// Config lives in %AppData%\Keyglow\config.json.
 type Config struct {
 	Palette string `json:"palette,omitempty"`
 	Bg      string `json:"bg,omitempty"`
@@ -252,10 +254,21 @@ func cfgPath() string {
 	if err != nil {
 		dir = os.TempDir()
 	}
+	return filepath.Join(dir, "Keyglow", "config.json")
+}
+
+// oldCfgPath is where versions before the rename kept the settings.
+func oldCfgPath() string {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		dir = os.TempDir()
+	}
 	return filepath.Join(dir, "Lumio", "Keys", "config.json")
 }
 
 func (a *app) loadConfig() {
+	migrateAutorun()
+	_, _ = migrate.CopyOnce(oldCfgPath(), cfgPath())
 	a.cfg = Config{Palette: "neon", Bg: "transparent", Size: 480, Stats: true}
 	if b, err := os.ReadFile(cfgPath()); err == nil {
 		_ = json.Unmarshal(b, &a.cfg)
@@ -298,7 +311,7 @@ func Run(version string, opts Options) error {
 	defer runtime.UnlockOSThread()
 
 	pSetProcessDPIAware.Call()
-	name := u16(`Local\LumioKeysSingleton`)
+	name := u16(`Local\KeyglowSingleton`)
 	h, _, err := pCreateMutex.Call(0, 0, uintptr(unsafe.Pointer(name)))
 	if h == 0 {
 		return fmt.Errorf("mutex: %w", err)
@@ -388,7 +401,7 @@ func (a *app) init() error {
 
 	inst, _, _ := pGetModuleHandle.Call(0)
 	cur, _, _ := pLoadCursor.Call(0, 32649)
-	cls := u16("LumioKeysWindow")
+	cls := u16("KeyglowWindow")
 	wc := wndClassEx{
 		Size:      uint32(unsafe.Sizeof(wndClassEx{})),
 		WndProc:   syscall.NewCallback(wndProc),
@@ -612,9 +625,11 @@ func (a *app) setAutorun(on bool) {
 	if on {
 		if exe, err := os.Executable(); err == nil {
 			_ = k.SetStringValue(runValue, `"`+exe+`"`)
+			_ = k.DeleteValue(oldRunValue)
 		}
 	} else {
 		_ = k.DeleteValue(runValue)
+		_ = k.DeleteValue(oldRunValue)
 	}
 }
 
@@ -774,4 +789,19 @@ func makeIcon(img *image.NRGBA) uintptr {
 	pDeleteObject.Call(colr)
 	pDeleteObject.Call(mask)
 	return icon
+}
+
+// migrateAutorun copies the startup entry of older versions (the old value
+// name) to the new name once. It never overwrites the new value and leaves
+// the old one in place; switching Start with Windows off or on removes it.
+func migrateAutorun() {
+	k, err := registry.OpenKey(registry.CURRENT_USER, runKeyPath, registry.QUERY_VALUE|registry.SET_VALUE)
+	if err != nil {
+		return
+	}
+	defer k.Close()
+	_, _ = migrate.CopyValueOnce(
+		func(n string) (string, bool) { v, _, err := k.GetStringValue(n); return v, err == nil },
+		func(n, v string) error { return k.SetStringValue(n, v) },
+		oldRunValue, runValue)
 }
