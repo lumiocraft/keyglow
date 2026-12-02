@@ -142,3 +142,16 @@ func TestQuantizedFramesHaveNoColdColours(t *testing.T) {
 		}
 	}
 }
+
+func TestValidPalette(t *testing.T) {
+	for _, k := range []string{"ember", "sakura", "neon", "ice"} {
+		if !ValidPalette(k) {
+			t.Errorf("%s should be valid", k)
+		}
+	}
+	for _, k := range []string{"", "crimsn", "blue"} {
+		if ValidPalette(k) {
+			t.Errorf("%s should not be valid", k)
+		}
+	}
+}

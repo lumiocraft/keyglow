@@ -68,6 +68,16 @@ func main() {
 		fmt.Println("selftest ok: renderer, model and overlay frames")
 		return
 	}
+	if *palette != "" && !keys.ValidPalette(*palette) {
+		fmt.Fprintf(os.Stderr, "keyglow: unknown palette %q (ember, toxic, crimson, clay, gold, mono or sakura)\n", *palette)
+		os.Exit(2)
+	}
+	switch *bg {
+	case "", "transparent", "dark", "green", "light":
+	default:
+		fmt.Fprintf(os.Stderr, "keyglow: unknown background %q (transparent, dark, green or light)\n", *bg)
+		os.Exit(2)
+	}
 	if err := runOverlay(version, options{Palette: *palette, Bg: *bg, Clip: *clip, Mask: *mask}); err != nil {
 		fmt.Fprintln(os.Stderr, "keyglow:", err)
 		os.Exit(1)

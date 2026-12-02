@@ -35,6 +35,8 @@
 - **Shows what you press.** The last seven keys and mouse buttons appear as keycaps. A key you hold lights up and lifts, the way a real one sinks.
 - **Combo counter.** Keep typing and the streak climbs. The bar fills, and flashes every 25 keys. Stop for a moment and it resets.
 - **Live WPM.** Words per minute over the last ten seconds.
+
+<p align="center"><img src="assets/typing.png" alt="A typing burst in the Ember theme: held keys lit, combo at 18, live WPM" width="540"></p>
 - **Looks good in a clip.** Seven warm color themes (Ember, Toxic, Crimson, Clay, Gold, Mono, Sakura), round or square keys, a green-screen background, and sizes from 360 to 960 pixels wide.
 - **Light.** Drawn in software, one small window, nothing running in the background but a 60 Hz key check.
 

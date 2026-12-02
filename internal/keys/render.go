@@ -37,6 +37,19 @@ func PaletteIndex(key string) int {
 	return 0
 }
 
+// ValidPalette reports whether key names a theme, following legacy names.
+func ValidPalette(key string) bool {
+	if n, ok := legacyPalettes[key]; ok {
+		key = n
+	}
+	for _, p := range Palettes {
+		if p.Key == key {
+			return true
+		}
+	}
+	return false
+}
+
 // Background is what sits behind the strip.
 type Background int
 
