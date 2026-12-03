@@ -44,13 +44,13 @@
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `keyglow-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `keyglow-1.0.2-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `keyglow.exe`.
 3. The strip appears at the bottom center of your screen. Press some keys.
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash keyglow-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash keyglow-1.0.2-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
